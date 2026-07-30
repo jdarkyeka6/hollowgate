@@ -1,0 +1,13 @@
+name = "hollowgate-relay"
+main = "src/index.js"
+compatibility_date = "2026-07-01"
+
+[[durable_objects.bindings]]
+name = "ARENA"
+class_name = "Arena"
+
+# SQLite-backed classes are the only kind the Workers Free plan can create.
+# Using new_classes here instead would fail on a free account.
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Arena"]
